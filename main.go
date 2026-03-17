@@ -21,11 +21,11 @@ func main() {
 	income := getIncome()
 	fmt.Println("Your income is:", income)
 
-	expenses := getMultipleExpenses()
-	//	expenses := getExpenses()
-	fmt.Println("Your expenses are:", expenses)
+	expensesList, totalExpenses := getCategorizedExpenses()
+	fmt.Println("Total expenses:", totalExpenses)
+	printCategorySummary(expensesList)
 
-	newBalance := calculateNewBalance(balance, income, expenses)
+	newBalance := calculateNewBalance(balance, income, totalExpenses)
 	fmt.Println("Your new balance is:", newBalance)
 }
 
@@ -52,35 +52,70 @@ func getIncome() int {
 	return readInt()
 }
 
-// test for multiple entries on expenses
-func getMultipleExpenses() int {
+// for adding types of expenses
+type Expense struct {
+	Category string
+	Amount   int
+}
+
+func getCategorizedExpenses() ([]Expense, int) {
+	var expenses []Expense
 	total := 0
 
-	for {
-		fmt.Print("Enter expenses line by line! (or type 0 to finish): ")
-		value := readInt()
+	reader := bufio.NewReader(os.Stdin)
 
-		if value == 0 {
+	fmt.Println("Enter expenses in format: Category Amount")
+	fmt.Println("Type 'done' when finished")
+
+	for {
+		fmt.Print("> ")
+		input, _ := reader.ReadString('\n')
+		input = strings.TrimSpace(input)
+
+		// Stop condition
+		if input == "done" {
 			break
 		}
 
-		total += value
+		// Split input into parts
+		parts := strings.Split(input, " ")
+
+		if len(parts) != 2 {
+			fmt.Println("Invalid format. Use: Category Amount")
+			continue
+		}
+
+		category := parts[0]
+		amount, err := strconv.Atoi(parts[1])
+
+		if err != nil {
+			fmt.Println("Invalid number")
+			continue
+		}
+
+		expenses = append(expenses, Expense{
+			Category: category,
+			Amount:   amount,
+		})
+
+		total += amount
 	}
 
-	return total
+	return expenses, total
 }
 
-//func getExpenses() int {
-//	fmt.Print("Enter total expenses: ")
-//	return readInt()
-//}
+func printCategorySummary(expenses []Expense) {
+	categoryTotals := make(map[string]int)
 
-// need to add a function that allows the user to input specific types
-// so basicaly it reads the input as multiple lines, to clarify it puts you into a mode where the user
-// can input variables or in this case expenses as (Type: int) and the function should be able to read this
-// this would have to be manuely stoped by the user(as a way to do it autonomously hasn't yet come to my mind)
-// by typing a specific keyword like ok,final,done and etc.
-// expenses = e1 + e2 + e3 ... + en
+	for _, e := range expenses {
+		categoryTotals[e.Category] += e.Amount
+	}
+
+	fmt.Println("\nSpending by category:")
+	for category, total := range categoryTotals {
+		fmt.Printf("%s: %d\n", category, total)
+	}
+}
 
 func readInt() int {
 	reader := bufio.NewReader(os.Stdin)
