@@ -21,7 +21,8 @@ func main() {
 	income := getIncome()
 	fmt.Println("Your income is:", income)
 
-	expenses := getExpenses()
+	expenses := getMultipleExpenses()
+	//	expenses := getExpenses()
 	fmt.Println("Your expenses are:", expenses)
 
 	newBalance := calculateNewBalance(balance, income, expenses)
@@ -51,10 +52,28 @@ func getIncome() int {
 	return readInt()
 }
 
-func getExpenses() int {
-	fmt.Print("Enter total expenses: ")
-	return readInt()
+// test for multiple entries on expenses
+func getMultipleExpenses() int {
+	total := 0
+
+	for {
+		fmt.Print("Enter expenses line by line! (or type 0 to finish): ")
+		value := readInt()
+
+		if value == 0 {
+			break
+		}
+
+		total += value
+	}
+
+	return total
 }
+
+//func getExpenses() int {
+//	fmt.Print("Enter total expenses: ")
+//	return readInt()
+//}
 
 // need to add a function that allows the user to input specific types
 // so basicaly it reads the input as multiple lines, to clarify it puts you into a mode where the user
