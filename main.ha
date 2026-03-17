@@ -12,13 +12,16 @@ export fn main() void = {
 	fmt::println("Welcom to Personal Finance Tracker")!;
 
 	let balance: int = f_balance();
-	fmt::println("Enter Your Current Balance")!;
+	fmt::println("Your Balance is", balance)!;
 
 	let income: int = f_income();
 	fmt::println("Your income is ", income)!;
 
 	let expenses: int = f_expenses();
 	fmt::println("Your expenses is ", expenses)!;
+
+	balance = f_newbalance(balance , income, expenses);
+	fmt::println("your new balance is", balance)!;
 };
 
 // Asks the user to provide their name.
@@ -58,6 +61,13 @@ fn f_expenses() int = {
 	)!;
 
 	return expenses;
+};
+
+fn f_newbalance(balance: int, income:int, expenses: int) int = {
+
+	balance = balance + income - expenses; 
+
+	return balance;
 };
 
 // should createe a initilization board where the user can enter their budgets and types of spending(might give default)
