@@ -43,7 +43,7 @@ func greet(user string) {
 }
 
 func getBalance() int {
-	fmt.Print("Enter current balance: ")
+	fmt.Print("Enter your Initial balance: ")
 	return readInt()
 }
 
@@ -72,12 +72,11 @@ func getCategorizedExpenses() ([]Expense, int) {
 		input, _ := reader.ReadString('\n')
 		input = strings.TrimSpace(input)
 
-		// Stop condition
 		if input == "done" {
 			break
 		}
 
-		// Split input into parts
+		// need fix as it breaks with words like fast food
 		parts := strings.Split(input, " ")
 
 		if len(parts) != 2 {
